@@ -26,7 +26,7 @@ A native macOS menu bar app that tracks real-time per-app CPU usage. Built with 
 ### 1. Clone the repo
 
 ```bash
-git clone https://github.com/yourusername/cpumonitoring.git
+git clone https://github.com/ahussein0/cpumonitoring.git
 cd cpumonitoring
 ```
 
