@@ -1,0 +1,35 @@
+name: CPUMonitor
+options:
+  bundleIdPrefix: com.cpumonitor
+  deploymentTarget:
+    macOS: "14.0"
+
+targets:
+  CPUMonitor:
+    type: application
+    platform: macOS
+    sources:
+      - path: CPUMonitor
+    info:
+      path: Info.plist
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.cpumonitor.CPUMonitor
+        PRODUCT_NAME: CPUMonitor
+        SWIFT_VERSION: "5.9"
+        MACOSX_DEPLOYMENT_TARGET: "14.0"
+        CODE_SIGN_IDENTITY: "-"
+        CODE_SIGN_STYLE: Manual
+        ENABLE_APP_SANDBOX: false
+
+  CPUMonitorTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: CPUMonitorTests
+    dependencies:
+      - target: CPUMonitor
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.cpumonitor.CPUMonitorTests
+        SWIFT_VERSION: "5.9"
