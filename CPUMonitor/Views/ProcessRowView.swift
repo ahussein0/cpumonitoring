@@ -2,6 +2,9 @@ import SwiftUI
 
 struct ProcessRowView: View {
     let app: AggregatedAppInfo
+    var onTerminate: (() -> Void)?
+
+    @State private var isHovering = false
 
     private var cpuColor: Color {
         CPUThresholds.color(for: app.cpuPercentage)
@@ -36,9 +39,23 @@ struct ProcessRowView: View {
 
                 cpuBar
             }
+
+            // Kill button (visible on hover)
+            if let onTerminate {
+                Button(action: onTerminate) {
+                    Image(systemName: "xmark.circle.fill")
+                        .font(.system(size: 14))
+                        .foregroundStyle(.red.opacity(isHovering ? 1.0 : 0.0))
+                }
+                .buttonStyle(.plain)
+                .help("Quit \(app.displayName)")
+            }
         }
         .padding(.horizontal, 12)
         .padding(.vertical, 6)
+        .onHover { hovering in
+            isHovering = hovering
+        }
     }
 
     @ViewBuilder

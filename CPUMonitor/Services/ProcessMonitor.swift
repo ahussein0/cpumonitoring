@@ -1,3 +1,4 @@
+import AppKit
 import Darwin
 import Foundation
 import Observation
@@ -111,6 +112,37 @@ final class ProcessMonitor {
         }
         if wasProcessMonitoring {
             startProcessMonitoring()
+        }
+    }
+
+    /// Terminate all processes associated with an aggregated app entry.
+    /// Uses NSRunningApplication for graceful quit when possible, falls back to SIGTERM.
+    func terminateApp(_ appId: String) {
+        guard let app = aggregatedApps.first(where: { $0.id == appId }) else { return }
+
+        // Try graceful termination via NSRunningApplication first
+        let runningApps = NSWorkspace.shared.runningApplications
+        var terminatedPIDs = Set<pid_t>()
+
+        for runningApp in runningApps {
+            if app.pids.contains(runningApp.processIdentifier) {
+                runningApp.terminate()
+                terminatedPIDs.insert(runningApp.processIdentifier)
+            }
+        }
+
+        // Fall back to kill(SIGTERM) for any PIDs not covered by NSRunningApplication
+        for pid in app.pids where !terminatedPIDs.contains(pid) {
+            kill(pid, SIGTERM)
+        }
+
+        // Immediately remove from UI for responsiveness
+        aggregatedApps.removeAll { $0.id == appId }
+
+        // Clean up caches for terminated PIDs
+        for pid in app.pids {
+            previousSamples.removeValue(forKey: pid)
+            processDetailCache.removeValue(forKey: pid)
         }
     }
 

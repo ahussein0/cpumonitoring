@@ -11,6 +11,7 @@ A native macOS menu bar app that tracks real-time per-app CPU usage. Built with 
 - **Per-app breakdown** — top 10 apps sorted by CPU usage
 - **Process aggregation** — groups child processes under parent apps (e.g., Chrome's helpers shown as one entry)
 - **App icons** — recognizable icons next to each app name
+- **Kill processes** — quit any app directly from the popover with one click
 - **Color-coded bars** — green/yellow/orange/red based on CPU intensity
 - **Configurable refresh** — 1s, 2s, or 5s polling intervals
 - **Lightweight** — hybrid polling minimizes overhead when the popover is closed

@@ -118,7 +118,8 @@ final class ProcessAggregator {
             cpuPercentage: totalCPU,
             processCount: processes.count,
             icon: icon,
-            mainProcessPath: mainProcess.executablePath
+            mainProcessPath: mainProcess.executablePath,
+            pids: processes.map { $0.pid }
         )
     }
 

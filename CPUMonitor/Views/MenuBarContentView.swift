@@ -48,7 +48,9 @@ struct MenuBarContentView: View {
             ScrollView {
                 LazyVStack(spacing: 0) {
                     ForEach(monitor.aggregatedApps) { app in
-                        ProcessRowView(app: app)
+                        ProcessRowView(app: app, onTerminate: {
+                            monitor.terminateApp(app.id)
+                        })
                         if app.id != monitor.aggregatedApps.last?.id {
                             Divider()
                                 .padding(.leading, 56)
